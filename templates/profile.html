@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Profile{% endblock %}
+{% block main_class %}profile-main{% endblock %}
+{% block content %}
+<div class="profile-float-wrapper">
+    <div class="profile-card">
+        {% if current_user.avatar %}
+            <img src="{{ url_for('static', filename='uploads/' + current_user.avatar) }}"
+                 alt="Profile Avatar"
+                 class="profile-avatar-lg">
+        {% else %}
+            <div class="profile-avatar-placeholder">🧽</div>
+        {% endif %}
+
+        <h2 class="profile-greeting">Hi, {{ current_user.display_name or "Friend" }}! 🍍</h2>
+        <p class="profile-email">{{ current_user.email }}</p>
+        <span class="role-badge">{{ current_user.role|upper }}</span>
+
+        <hr class="profile-divider">
+
+        <form method="POST" enctype="multipart/form-data" class="profile-form">
+            <div class="form-group">
+                <label for="display_name">Display Name</label>
+                <input type="text"
+                       id="display_name"
+                       name="display_name"
+                       value="{{ current_user.display_name or '' }}"
+                       placeholder="Enter display name">
+            </div>
+
+            <div class="form-group">
+                <label for="avatar">Profile Picture (png, jpg, jpeg, gif)</label>
+                <input type="file"
+                       id="avatar"
+                       name="avatar"
+                       accept=".png,.jpg,.jpeg,.gif"
+                       class="file-input">
+            </div>
+
+            <div class="profile-actions">
+                <button type="submit" class="btn">Save Profile</button>
+                <a href="{{ url_for('students') }}" class="btn-secondary">View Students</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
